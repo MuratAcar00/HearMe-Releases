@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>HearMe — Hesabımı sil</title>
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<main>
+<header>
+  <a class="home" href="index.html" data-keep-lang>HearMe</a>
+  <div class="langs" role="group" aria-label="Dil / Language"><button value="tr">Türkçe</button><button value="en">English</button></div>
+</header>
+
+<section data-lang="tr">
+  <h1>HearMe hesabımı sil</h1>
+  <p>Bu sayfadan, uygulamayı yeniden yüklemeden HearMe hesabını kalıcı olarak silebilirsin. Uygulamada da Ayarlar → "Hesabımı sil" ile aynı işlemi yapabilirsin.</p>
+  <h2>Ne silinir?</h2>
+  <ul>
+    <li>Profilin, kullanıcı adın ve profil fotoğrafın.</li>
+    <li>Bütün sesli notların, fotoğrafların, yorumların, sesli mesajların, tepkilerin, takiplerin, çalma listelerin ve ayarların.</li>
+    <li>Sahibi olduğun gruplar uygun bir üyeye devredilir; uygun üye yoksa grup ve sesleri silinir.</li>
+  </ul>
+  <p>Profilin ve notların hemen gizlenir; dosyaların ve kayıtların silme tamamlanınca kalıcı olarak silinir. Kimlik içermeyen silme işi kaydı 30 gün tutulur. Başkalarının önceden indirdiği kopyalar geri alınamaz. <strong>Silme geri alınamaz.</strong></p>
+</section>
+<section data-lang="en" hidden>
+  <h1>Delete my HearMe account</h1>
+  <p>On this page you can permanently delete your HearMe account without reinstalling the app. You can do the same in the app under Settings → "Delete my account".</p>
+  <h2>What is deleted?</h2>
+  <ul>
+    <li>Your profile, username and profile photo.</li>
+    <li>All your voice notes, photos, comments, voice messages, reactions, follows, playlists and settings.</li>
+    <li>Groups you own are transferred to a suitable member; if there is none, the group and its voices are deleted.</li>
+  </ul>
+  <p>Your profile and notes are hidden immediately; your files and records are permanently deleted when the deletion finishes. An anonymous record of the deletion job is kept for 30 days. Copies others downloaded earlier cannot be recalled. <strong>Deletion cannot be undone.</strong></p>
+</section>
+
+<form id="form" novalidate>
+  <label><span data-lang="tr">E-posta</span><span data-lang="en" hidden>Email</span>
+    <input id="email" type="email" autocomplete="username" required></label>
+  <label><span data-lang="tr">Şifren</span><span data-lang="en" hidden>Password</span>
+    <input id="password" type="password" autocomplete="current-password" required></label>
+  <label><input id="accept" type="checkbox" required><span data-lang="tr">Hesabımın ve verilerimin kalıcı olarak silineceğini anladım.</span><span data-lang="en" hidden>I understand that my account and data will be permanently deleted.</span></label>
+  <button id="submit" class="danger" type="submit"><span data-lang="tr">Hesabımı kalıcı olarak sil</span><span data-lang="en" hidden>Permanently delete my account</span></button>
+</form>
+<p id="result" role="status" aria-live="polite"></p>
+
+<section data-lang="tr">
+  <p class="meta">Şifreni hatırlamıyorsan uygulamada "Şifremi unuttum" ile yenileyebilir ya da hesabının e-posta adresinden <a href="mailto:muratacar1152@gmail.com">muratacar1152@gmail.com</a> adresine yazabilirsin. Bu sayfa çerez kullanmaz; e-posta ve şifren yalnız HearMe sunucusuna gider.</p>
+</section>
+<section data-lang="en" hidden>
+  <p class="meta">If you don't remember your password, reset it in the app with "Forgot password", or write to <a href="mailto:muratacar1152@gmail.com">muratacar1152@gmail.com</a> from your account's email address. This page uses no cookies; your email and password go only to the HearMe server.</p>
+</section>
+
+<footer>
+  <a href="privacy.html" data-keep-lang>Gizlilik · Privacy</a> ·
+  <a href="terms.html" data-keep-lang>Kullanım koşulları · Terms</a>
+</footer>
+</main>
+<script src="lang.js"></script>
+<script>
+(function () {
+  var SERVER = 'https://uxuuxijxinkfxkcmjxzf.supabase.co';
+  var KEY = 'sb_publishable_OfvvbUsc7SST_chZL1KUlw_FmI3CIjH';
+  var text = {
+    tr: {
+      confirm: 'Hesabın ve bütün verilerin kalıcı olarak silinsin mi? Bu geri alınamaz.',
+      missing: 'E-posta ve şifreni gir, kutuyu işaretle.',
+      working: 'Kontrol ediliyor…',
+      wrong: 'E-posta veya şifre doğru değil.',
+      unconfirmed: 'Bu e-posta adresi henüz doğrulanmamış. Önce e-postadaki bağlantıya dokun.',
+      busy: 'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.',
+      done: 'Hesabın silindi. HearMe\'yi kullandığın için teşekkürler.',
+      queued: 'Silme talebin alındı. Profilin gizlendi; kalan temizlik sunucuda kısa süre içinde tamamlanacak.',
+      failed: 'İşlem tamamlanamadı. Biraz sonra tekrar dene.'
+    },
+    en: {
+      confirm: 'Permanently delete your account and all your data? This cannot be undone.',
+      missing: 'Enter your email and password and tick the box.',
+      working: 'Checking…',
+      wrong: 'The email or password is not correct.',
+      unconfirmed: 'This email address is not confirmed yet. Tap the link in the email first.',
+      busy: 'Too many attempts. Try again in a few minutes.',
+      done: 'Your account has been deleted. Thank you for using HearMe.',
+      queued: 'Your deletion request was received. Your profile is hidden; the remaining clean-up will finish on the server shortly.',
+      failed: 'This could not be completed. Try again later.'
+    }
+  };
+  function say(key) { return text[window.hearmeLang ? window.hearmeLang() : 'tr'][key]; }
+  var form = document.getElementById('form');
+  var result = document.getElementById('result');
+  var button = document.getElementById('submit');
+  var email = document.getElementById('email');
+  var password = document.getElementById('password');
+  var accept = document.getElementById('accept');
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!email.value.trim() || !password.value || !accept.checked) { result.textContent = say('missing'); return; }
+    if (!confirm(say('confirm'))) return;
+    button.disabled = true;
+    result.textContent = say('working');
+    try {
+      var origin = new URL(SERVER).origin;
+      var login = await fetch(origin + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.value.trim(), password: password.value })
+      });
+      password.value = '';
+      if (!login.ok) {
+        var problem = await login.json().catch(function () { return {}; });
+        var code = problem.error_code || problem.code || '';
+        result.textContent = login.status === 429 ? say('busy')
+          : code === 'email_not_confirmed' ? say('unconfirmed') : say('wrong');
+        return;
+      }
+      var session = await login.json();
+      var deletion = await fetch(origin + '/functions/v1/delete-account', {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token }
+      });
+      if (!deletion.ok) { result.textContent = deletion.status === 429 ? say('busy') : say('failed'); return; }
+      var data = await deletion.json().catch(function () { return {}; });
+      result.textContent = data.state === 'completed' ? say('done') : say('queued');
+      form.reset();
+      form.hidden = true;
+    } catch (_) {
+      result.textContent = say('failed');
+    } finally {
+      password.value = '';
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
